@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* === CONFIGURAÇÃO DO TEMA (Tailwind v4) === */
+@theme {
+  /* Cores: Mapeadas para as variáveis do Tenant (White Label) */
+  --color-primary: var(--tenant-primary);
+  --color-primary-hover: var(--tenant-primary-hover);
+
+  --color-background-light: #f3f4f6;
+  /* Gray 100 */
+  --color-background-dark: #0f172a;
+  /* Slate 900 */
+
+  --color-surface-light: #ffffff;
+  --color-surface-dark: #1e293b;
+  /* Slate 800 */
+
+  --color-sidebar-bg: #171717;
+  /* Dark Puro */
+  --color-sidebar-surface: #262626;
+  /* Dark Surface */
+
+  /* Cores Semânticas */
+  --color-red-500: #ef4444;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+
+  /* Fontes */
+  --font-sans: var(--font-family-sans), "Inter", sans-serif;
+  --font-display: var(--font-family-sans), "Inter", sans-serif;
+
+  /* Sombras Personalizadas - Note a sintaxe simplificada */
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  --shadow-glass-hover: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+
+  /* Sombra específica que estava causando erro, agora como variável */
+  --shadow-glow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+/* === TENANT THEME (White Label) === */
+/* Estas variáveis são atualizadas em runtime pelo TenantThemeProvider */
+:root {
+  /* Cores do Tenant - Valores padrão (Nutrify) */
+  --tenant-primary: #10B981;
+  --tenant-primary-hover: #059669;
+  --tenant-primary-light: #34D399;
+  --tenant-primary-dark: #047857;
+  --tenant-primary-foreground: #0d1c12;
+
+  --tenant-secondary: #3B82F6;
+  --tenant-secondary-hover: #2563EB;
+  --tenant-secondary-light: #60A5FA;
+  --tenant-secondary-dark: #1D4ED8;
+  --tenant-secondary-foreground: #ffffff;
+
+  /* Nome do Tenant (para CSS content) */
+  --tenant-name: "Nutrify";
+}
+
+/* === RESET BÁSICO === */
+body {
+  background-color: var(--color-background-light);
+  color: #1f2937;
+  /* gray-800 */
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Modo escuro automático */
+.dark body {
+  background-color: var(--color-background-dark);
+  color: #e2e8f0;
+  /* gray-200 */
+}
+
+/* === UTILITÁRIOS === */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* === COMPONENTES DO DESIGN SYSTEM === */
+@layer components {
+
+  /* Inputs de Autenticação */
+  .input-auth {
+    @apply w-full h-[48px] px-4 rounded-xl border border-white/20 bg-white/5 text-white placeholder-gray-500 outline-none transition-all duration-200;
+  }
+
+  .input-auth:focus {
+    /* Usando a variável de sombra definida no @theme para evitar erro de parsing */
+    @apply border-primary bg-primary/5 shadow-glow;
+  }
+
+  /* Botões */
+  .btn-primary-auth {
+    @apply w-full h-[48px] flex items-center justify-center gap-2 rounded-xl bg-primary text-[#11211d] font-bold transition-all duration-200 hover:bg-[#3bfbd1] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary-auth {
+    @apply h-[48px] px-6 rounded-xl border border-white/10 bg-white/5 text-gray-400 font-bold transition-all duration-200 hover:bg-white/10 hover:text-white;
+  }
+
+  /* Painéis de Vidro (Glassmorphism) */
+  .glass-panel {
+    @apply backdrop-blur-xl bg-[#171717]/60 border border-white/10 shadow-glass;
+  }
+}

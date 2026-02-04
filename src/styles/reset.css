@@ -1,0 +1,9 @@
+/* src/styles/reset.css */
+/* Mantemos apenas resets que não são cobertos pelo Tailwind ou que são específicos do seu design */
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Removemos regras de input/button/box-sizing pois o Tailwind já gerencia isso melhor */
